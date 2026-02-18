@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modal-http-proxy"
+version = "0.1.0"
+description = "Run Modal CLI through an HTTP CONNECT proxy (corporate/sandbox environments)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "modal>=0.60",
+    "grpclib>=0.4",
+]
+keywords = ["modal", "grpc", "proxy", "http-connect", "corporate-proxy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+modal-proxy = "modal_http_proxy._cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dhruv-anand-aintech/modal-http-proxy"
+Issues = "https://github.com/dhruv-anand-aintech/modal-http-proxy/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["modal_http_proxy"]
